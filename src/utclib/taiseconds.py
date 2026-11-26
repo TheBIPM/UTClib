@@ -435,8 +435,6 @@ class taiseconds:
 
         """
         tai_sec, cross_leap = self.removeLeapSecond()
-        if cross_leap:
-            print('WARNING: leap second crossed, causality could be compromised')
         return tai_sec.astype(np.float64)/86400+(self.tai_seconds[:,1]/self.FRAC_MULTIPLIER).astype(np.float64)/86400 + self.MJD_TAI0
 
     def getIntMJDSOD(self):
@@ -450,8 +448,6 @@ class taiseconds:
 
         """
         tai_sec, cross_leap= self.removeLeapSecond()
-        if cross_leap:
-            print('WARNING: leap second crossed, causality could be compromised')
         sod = np.int64(np.remainder(tai_sec,86400)) + np.int64(np.round(self.tai_seconds[:,1]/self.FRAC_MULTIPLIER))
         mjd = np.int64(np.floor(tai_sec/86400)) +  self.MJD_TAI0
         mjd[sod == 86400] += 1
@@ -480,8 +476,6 @@ class taiseconds:
         unixsec : numpy array (nx1) int64 unixseconds
         """
         tai_sec, cross_leap = self.removeLeapSecond()
-        if cross_leap and not(disable_warn):
-            print('WARNING: leap second crossed, causality could be compromised')
         return tai_sec + self.UNIX_TAI0
 
     def isLeapSec(self):
