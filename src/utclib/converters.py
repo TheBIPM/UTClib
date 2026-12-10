@@ -197,7 +197,8 @@ def parse_cggtts_file(filename):
     refsys_median = cg.refsys_weighted_average_per_epoch()
     mjd = refsys_median['MJD'].astype(int).values
     sod = hhmmss2s(refsys_median['STTIME'].astype(int).values)
-    val = refsys_median['REFSYS'].astype(int).values/10
+    # these are already divided by 10
+    val = refsys_median['REFSYS'].astype(float).values
     if len(val) == 0:
         logger.warning("Empty cggtts ? %s" % filename)
         return None
@@ -244,14 +245,14 @@ def parse_ppp_file(fname,devname=''):
                 rows.append([float(x) for x in parts])
             except ValueError:
                 continue
-    
+
     data = np.array(rows)
-    
+
     mjd = np.floor(data[:,0])
     sod = np.remainder(data[:,0],1)*86400
-    
-    
-    
+
+
+
     tf = tfex.tfex.from_arrays([
         (mjd,
          {'timetag': True,
@@ -299,14 +300,14 @@ def parse_ELSTAB_file(fname):
                 rows.append([float(x) for x in parts])
             except ValueError:
                 continue
-    
+
     data = np.array(rows)
-    
+
     mjd = data[:,0].astype(int)
     sod = np.remainder(data[:,1],100) + np.remainder(np.floor(data[:,1]/100),100)*60 + np.floor(data[:,1]/10000)*3600
-    
-    
-    
+
+
+
     tf = tfex.tfex.from_arrays([
         (mjd,
          {'timetag': True,
@@ -333,7 +334,7 @@ def parse_ELSTAB_file(fname):
     tf.hdr.add_refpoint(rp_id="B", rp_ts="Unknown")
     tf.hdr.COMMENT = ""
     return tf
-       
+
 
 
 
